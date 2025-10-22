@@ -1,0 +1,16 @@
+# Testing
+pytest
+codecov
+pytest-cov
+black
+flake8
+starlette
+quart; python_version == '3.7'
+moto
+mypy
+brotli
+brotli-asgi
+awslambdaric-stubs
+# Docs
+mkdocs
+mkdocs-material
