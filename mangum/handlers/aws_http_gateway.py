@@ -26,19 +26,17 @@ class AwsHttpGateway(AbstractHandler):
 
         headers = {}
         if event.get("headers"):
-            headers = {k.lower(): v for k, v in event.get("headers", {}).items()}
+            pass
 
         request_context = event["requestContext"]
 
         # API Gateway v2
         if self.event_version == "2.0":
-            source_ip = request_context["http"]["sourceIp"]
             path = request_context["http"]["path"]
-            http_method = request_context["http"]["method"]
             query_string = event.get("rawQueryString", "").encode()
 
             if event.get("cookies"):
-                headers["cookie"] = "; ".join(event.get("cookies", []))
+                pass
 
         # API Gateway v1
         elif self.event_version == "1.0":
@@ -75,8 +73,6 @@ class AwsHttpGateway(AbstractHandler):
                 "Unsupported version of HTTP Gateway Spec, only v1.0 and v2.0 are "
                 "supported."
             )
-
-        server_name = headers.get("host", "mangum")
         if ":" not in server_name:
             server_port = headers.get("x-forwarded-port", 80)
         else:
