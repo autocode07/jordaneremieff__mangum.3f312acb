@@ -10,7 +10,7 @@ if TYPE_CHECKING:  # pragma: no cover
     from awslambdaric.lambda_context import LambdaContext
 
 
-class AwsApiGateway(AbstractHandler):
+class AwsApiGateway():
     """
     Handles AWS API Gateway events, transforming them into ASGI Scope and handling
     responses
