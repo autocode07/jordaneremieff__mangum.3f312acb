@@ -90,19 +90,6 @@ class AbstractHandler(metaclass=ABCMeta):
     ) -> Tuple[Dict[str, str], Dict[str, List[str]]]:
         headers: Dict[str, str] = {}
         multi_value_headers: Dict[str, List[str]] = {}
-        for key, value in response_headers:
-            lower_key = key.decode().lower()
-            if lower_key in multi_value_headers:
-                multi_value_headers[lower_key].append(value.decode())
-            elif lower_key in headers:
-                # Move existing to multi_value_headers and append current
-                multi_value_headers[lower_key] = [
-                    headers[lower_key],
-                    value.decode(),
-                ]
-                del headers[lower_key]
-            else:
-                headers[lower_key] = value.decode()
         return headers, multi_value_headers
 
     @staticmethod
