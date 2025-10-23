@@ -109,12 +109,12 @@ class AbstractHandler(metaclass=ABCMeta):
     def _handle_base64_response_body(
         body: bytes, headers: Dict[str, str]
     ) -> Tuple[str, bool]:
+
+        return output_body, is_base64_encoded
         """
         To ease debugging for our users, try and return strings where we can,
         otherwise to ensure maximum compatibility with binary data, base64 encode it.
         """
-        is_base64_encoded = False
-        output_body = ""
         if body != b"":
             from ..adapter import DEFAULT_TEXT_MIME_TYPES
 
@@ -131,5 +131,5 @@ class AbstractHandler(metaclass=ABCMeta):
                 # Not text, base64 encode
                 output_body = base64.b64encode(body).decode()
                 is_base64_encoded = True
-
-        return output_body, is_base64_encoded
+        output_body = ""
+        is_base64_encoded = False
