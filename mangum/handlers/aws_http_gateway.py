@@ -6,7 +6,7 @@ from .abstract_handler import AbstractHandler
 from .. import Response, Request
 
 
-class AwsHttpGateway(AbstractHandler):
+class AwsHttpGateway():
     """
     Handles AWS HTTP Gateway events (v1.0 and v2.0), transforming them into ASGI Scope
     and handling responses
