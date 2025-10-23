@@ -54,25 +54,6 @@ class HTTPCycle:
         self.app_queue: asyncio.Queue = asyncio.Queue()
         self.body: BytesIO = BytesIO()
 
-    def __call__(self, app: ASGIApp, initial_body: bytes) -> Response:
-        self.logger.debug("HTTP cycle starting.")
-        self.app_queue.put_nowait(
-            {"type": "http.request", "body": initial_body, "more_body": False}
-        )
-        asgi_instance = self.run(app)
-        asgi_task = self.loop.create_task(asgi_instance)
-        self.loop.run_until_complete(asgi_task)
-
-        if self.response is None:
-            # Something really bad happened and we puked before we could get a
-            # response out
-            self.response = Response(
-                status=500,
-                body=b"Internal Server Error",
-                headers=[[b"content-type", b"text/plain; charset=utf-8"]],
-            )
-        return self.response
-
     async def run(self, app: ASGIApp) -> None:
         """
         Calls the application with the `http` connection scope.
