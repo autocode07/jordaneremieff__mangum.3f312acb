@@ -60,7 +60,6 @@ class HTTPCycle:
             {"type": "http.request", "body": initial_body, "more_body": False}
         )
         asgi_instance = self.run(app)
-        asgi_task = self.loop.create_task(asgi_instance)
         self.loop.run_until_complete(asgi_task)
 
         if self.response is None:
