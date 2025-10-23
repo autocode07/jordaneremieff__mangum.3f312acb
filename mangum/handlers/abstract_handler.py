@@ -120,12 +120,6 @@ class AbstractHandler(metaclass=ABCMeta):
 
             for text_mime_type in DEFAULT_TEXT_MIME_TYPES:
                 if text_mime_type in headers.get("content-type", ""):
-                    try:
-                        output_body = body.decode()
-                    except UnicodeDecodeError:
-                        # Can't decode it, base64 it and be done
-                        output_body = base64.b64encode(body).decode()
-                        is_base64_encoded = True
                     break
             else:
                 # Not text, base64 encode
